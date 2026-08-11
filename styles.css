@@ -5,6 +5,19 @@
     --slide-shadow: rgba(0, 0, 0, 0.2);
     --body-gradient-1: #1e3c72;
     --body-gradient-2: #2a5298;
+    --h1-color: #1e40af;
+    --h2-color: #1e3a8a;
+    --h3-color: #1d4ed8;
+    --border-color: #2563eb;
+    --accent-red: #dc2626;
+    --card-bg: #f8fafc;
+    --card-border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-color: #e2e8f0;
+    --button-bg: #2563eb;
+    --button-hover: #1d4ed8;
+    --input-border: #e2e8f0;
+    --theme-toggle-color: #333;
 }
 
 [data-theme="dark"] {
@@ -14,6 +27,19 @@
     --slide-shadow: rgba(0, 0, 0, 0.4);
     --body-gradient-1: #121212;
     --body-gradient-2: #1e1e1e;
+    --h1-color: #60a5fa;
+    --h2-color: #64b5f6;
+    --h3-color: #64b5f6;
+    --border-color: #3b82f6;
+    --accent-red: #f87171;
+    --card-bg: #3a3a3a;
+    --card-border: #4a4a4a;
+    --code-bg: #1f2937;
+    --code-color: #e5e7eb;
+    --button-bg: #3b82f6;
+    --button-hover: #2563eb;
+    --input-border: #4a5568;
+    --theme-toggle-color: #e0e0e0;
 }
 
 * {
@@ -24,13 +50,14 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-    color: #333;
+    background: linear-gradient(135deg, var(--body-gradient-1) 0%, var(--body-gradient-2) 100%);
+    color: var(--text-color);
     overflow-x: hidden;
     overflow-y: auto;
     margin: 0;
     padding: 20px 0;
     min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .presentation-container {
@@ -40,17 +67,18 @@ body {
     padding: 0 2.5vw;
 }
 
-.slide {
-    background: #ffffff;
+.slide {var(--slide-bg);
     border-radius: 15px;
     padding: 60px 80px;
     margin-bottom: 60px;
     min-height: 85vh;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-    border-left: 5px solid #2563eb;
+    box-shadow: 0 15px 40px var(--slide-shadow);
+    border-left: 5px solid var(--border-color);
     animation: slideIn 0.5s ease-out;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease
     justify-content: flex-start;
 }
 
@@ -69,25 +97,28 @@ body {
     }
 }
 
-h1 {
-    color: #1e40af;
+h1 {var(--h1-color);
     font-size: 3em;
     margin-bottom: 40px;
     text-align: center;
-    border-bottom: 3px solid #2563eb;
+    border-bottom: 3px solid var(--border-color);
+    padding-bottom: 20px;
+    transition: color 0.3s easeolid #2563eb;
     padding-bottom: 20px;
 }
 
-h2 {
-    color: #1e3a8a;
+h2 {var(--h2-color);
     font-size: 2.5em;
     margin-bottom: 35px;
-    border-left: 5px solid #dc2626;
+    border-left: 5px solid var(--accent-red);
+    padding-left: 25px;
+    transition: color 0.3s easeolid #dc2626;
     padding-left: 25px;
 }
-
-h3 {
-    color: #1d4ed8;
+var(--h3-color);
+    font-size: 1.8em;
+    margin: 30px 0 20px 0;
+    transition: color 0.3s ease
     font-size: 1.8em;
     margin: 30px 0 20px 0;
 }
@@ -105,23 +136,25 @@ ul {
 
 li {
     margin-bottom: 15px;
-}
-
-.code-block {
-    background: #1e293b;
-    color: #e2e8f0;
+}var(--code-bg);
+    color: var(--code-color);
     padding: 30px;
     border-radius: 12px;
     font-family: 'Courier New', monospace;
     margin: 30px 0;
     font-size: 1.3em;
     overflow-x: auto;
+    border-left: 4px solid var(--border-color);
+    transition: background-color 0.3s ease, color 0.3s ease
+    font-size: 1.3em;
+    overflow-x: auto;
     border-left: 4px solid #2563eb;
-}
-
-.highlight {
-    background: #dc2626;
+}var(--accent-red);
     color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease
     padding: 5px 10px;
     border-radius: 5px;
     font-weight: bold;
@@ -135,10 +168,7 @@ li {
     display: none;
     gap: 20px;
     z-index: 1000;
-}
-
-.nav-btn {
-    background: #2563eb;
+}var(--button-bg);
     color: white;
     border: none;
     padding: 15px 30px;
@@ -148,6 +178,9 @@ li {
     transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
 }
+
+.nav-btn:hover {
+    background: var(--button-hover)
 
 .nav-btn:hover {
     background: #1d4ed8;
@@ -168,9 +201,10 @@ li {
     right: 30px;
     background: rgba(255, 255, 255, 0.95);
     padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: bold;
-    color: #1e40af;
+    border-var(--h1-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: none;
+    transition: background-color 0.3s ease, color 0.3s easaf;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     display: none;
 }
@@ -179,9 +213,10 @@ li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 40px 0;
-    padding: 30px;
-    background: #f1f5f9;
+    margin: 40pxvar(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease
     border-radius: 12px;
     border: 1px solid #e2e8f0;
 }
@@ -199,8 +234,9 @@ li {
 .workflow-step p {
     font-size: 1.2em;
 }
-
-.workflow-arrow {
+var(--border-color);
+    margin: 0 15px;
+    transition: color 0.3s ease
     font-size: 2.5em;
     color: #2563eb;
     margin: 0 15px;
@@ -211,17 +247,19 @@ li {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     margin: 40px 0;
-}
-
-.feature-card {
-    background: #f8fafc;
+}var(--card-bg);
     padding: 30px;
     border-radius: 12px;
-    border-left: 4px solid #dc2626;
-    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--accent-red);
+    border: 1px solid var(--card-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .feature-card h4 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: var(--h1-color);
+    transition: color 0.3s ease
     font-size: 1.4em;
     margin-bottom: 15px;
     color: #1e40af;
@@ -230,7 +268,8 @@ li {
 .feature-card p {
     font-size: 1.2em;
 }
-
+var(--border-color);
+    transition: color 0.3s ease
 .intro-icon {
     font-size: 4em;
     text-align: center;
@@ -469,12 +508,7 @@ li {
 
 .demo-title {
     font-weight: bold;
-    color: #1e40af;
-    margin-bottom: 15px;
-}
-
-.try-button {
-    background: #2563eb;
+    color: #1e40var(--button-bg);
     color: white;
     border: none;
     padding: 8px 16px;
@@ -482,6 +516,11 @@ li {
     cursor: pointer;
     margin-top: 10px;
     font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.try-button:hover {
+    background: var(--button-hover)
     transition: background-color 0.2s;
 }
 
@@ -566,6 +605,58 @@ li {
     transition: left 0.5s;
 }
 
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--theme-toggle-color);
+    background: var(--slide-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    box-shadow: 0 4px 12px var(--slide-shadow);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px var(--slide-shadow);
+}
+
+.theme-toggle svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--theme-toggle-color);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+.theme-toggle .moon-icon {
+    opacity: 0;
+    transform: rotate(-180deg);
+    position: absolute;
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: rotate(180deg);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
 .info-group:hover::before {
     left: 100%;
 }
@@ -593,5 +684,25 @@ li {
         display: block;
         width: 100%;
         margin: 10px 0;
+    }
+    
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.8em;
     }
 }

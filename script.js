@@ -152,9 +152,53 @@ function loadStudentInfo() {
     }
 }
 
+// Theme Toggle Functions
+function initializeTheme() {
+    // Get saved theme preference or detect system preference
+    const savedTheme = localStorage.getItem('gitCourseTheme');
+    const html = document.documentElement;
+    
+    let theme = savedTheme;
+    
+    // If no saved preference, check system preference
+    if (!theme) {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        theme = prefersDark ? 'dark' : 'light';
+    }
+    
+    // Apply theme
+    if (theme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+    } else {
+        html.removeAttribute('data-theme');
+    }
+}
+
+function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    
+    if (isDark) {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('gitCourseTheme', 'light');
+    } else {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('gitCourseTheme', 'dark');
+    }
+}
+
 // Scrollable presentation with custom terminal
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM Content Loaded - Initializing presentation');
+    
+    // Initialize theme first
+    initializeTheme();
+    
+    // Set up theme toggle button
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
     
     // Load any saved student information
     loadStudentInfo();
